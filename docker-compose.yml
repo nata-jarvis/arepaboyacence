@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  synapse:
+    image: matrixdotorg/synapse:latest
+    container_name: arepanet-synapse
+    restart: always
+    ports:
+      - "8008:8008"
+    volumes:
+      - ./data:/data
+    environment:
+      - SYNAPSE_SERVER_NAME=arepanet
+      - SYNAPSE_REPORT_STATS=no
